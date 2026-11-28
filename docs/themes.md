@@ -1,6 +1,6 @@
 # Themes
 
-Settings → Appearance offers the themes Yapfast comes with and the person's
+Settings → Appearance offers the themes Void comes with and the person's
 own as quick choices. Settings → Themes is the dedicated theme-management
 destination. It currently manages installed packages and custom themes, their
 options, content permission, performance and reduced motion. Its Marketplace
@@ -10,24 +10,24 @@ not persist anything until Install. An
 installed theme shown in Appearance links
 back to that page. Built-in and custom
 themes are a full set of the colours of `Theme` in
-`yapfast_core::theme` (`crates/yapfast-core/src/theme.rs`), plus whether it's
+`void_core::theme` (`crates/void-core/src/theme.rs`), plus whether it's
 dark, which sets the scrollbars' shade and the colours worked out from the
 others. The core holds the built-in ones as `BUILT_IN` and reads custom
-themes and hex colours; `crates/yapfast-iced/src/themes.rs` makes the chosen
-one the kit's `Theme` (`crates/yapfast-iced-kit/src/theme.rs`), which every
+themes and hex colours; `crates/void-iced/src/themes.rs` makes the chosen
+one the kit's `Theme` (`crates/void-iced-kit/src/theme.rs`), which every
 widget paints with. An installed package is read from the core theme store,
 resolved with `Package::resolve_with`, and converted at that same boundary;
 see [the client's theme](client/window.md#theme). The
 choice is kept in `layout.json` as `theme`, the theme's id, and applied
 before the window's first frame, and again to a window made anew. With none
-kept, the window shows Bonfire. An id Yapfast doesn't know, or a deleted
+kept, the window shows Bonfire. An id Void doesn't know, or a deleted
 theme's, shows Yap. The window-control command `theme ID` chooses and keeps
 one as Appearance and Themes do.
 
 ## Installed themes
 
 Settings → Themes reads installed packages from `<data>/themes` through
-`yapfast_core::themes::install::Themes`. Their layout ids are
+`void_core::themes::install::Themes`. Their layout ids are
 `installed:<package-id>`, keeping them separate from built-in and `custom:`
 ids. The page reads as the other settings pages: a title, what themes are,
 and underlined tabs (Installed, Marketplace, Add from URL, Create). Installed
@@ -51,13 +51,13 @@ target intact, and restoring a theme after Turn off consumes that target.
 colour-only theme stays as it is), held keys counting once, and is
 handled above settings and other overlays, and while a field such as the
 composer has the keys, so a problematic package cannot trap the person
-behind themed UI. Sign-in, a link's confirmation (leaving Yapfast, an app's
+behind themed UI. Sign-in, a link's confirmation (leaving Void, an app's
 authorization, a gift) and a theme's review always show the whole window in
 the stock look, with no theme's colours, faces, icons, art, overlays, tint or
 particles, so a theme can't dress up or draw over what it asks the person to
 judge. Removing the theme on trial ends the trial. Themes can't set the
 danger colours; danger text is darkened or lightened, keeping its hue, until
-it reads at 4.5:1 on the theme's chat. Started with `--default-theme`, Yapfast shows the default
+it reads at 4.5:1 on the theme's chat. Started with `--default-theme`, Void shows the default
 look for that run only, keeping the theme chosen (Back offers it). A package missing its preferred dark
 variant uses its light variant. A dual-variant package's Auto choice follows
 iced's live system light/dark mode without changing its persisted package id.
@@ -75,7 +75,7 @@ folder (its files' digest, so one never goes stale); a start reads those,
 making any missing ones side by side, and drops those of removed packages.
 
 Installed rows identify the package's authors, version, available dark/light
-modes and description, and name any package fields this Yapfast left out.
+modes and description, and name any package fields this Void left out.
 An entry whose stored manifest is missing, changed or otherwise refused by
 the core remains visible under **Themes that couldn't be opened**, together
 with the verification error; it is never silently treated as uninstalled.
@@ -275,33 +275,33 @@ pattern.
 ## Making a theme
 
 A theme is a folder: `theme.json` and the files it names. Four commands work
-on one with no window (`crates/yapfast-iced/src/theme_cli.rs`):
+on one with no window (`crates/void-iced/src/theme_cli.rs`):
 
-- `yapfast theme new NAME [--light] [--from THEME] [--author NAME] [--id ID]
+- `void theme new NAME [--light] [--from THEME] [--author NAME] [--id ID]
   [--dir FOLDER] [--data-dir PATH]` makes `NAME`'s folder from `themes/template/`, or with
   `--from` from a built-in theme, one of the person's own or an installed
   one, checks it and says what to do next.
-- `yapfast --theme-dev FOLDER` shows the theme in `FOLDER` over the theme
+- `void --theme-dev FOLDER` shows the theme in `FOLDER` over the theme
   chosen and shows it again each time a file in it is saved (looked at twice
   a second, two folders deep, off the window's thread). What fails the checks
   is logged and the look before stays, and the folder isn't checked again
   until the next save. Ctrl+Shift+T turns the dev theme off for the rest of
   the run.
-- `yapfast theme check FOLDER [--marketplace]` prints the checks an install
+- `void theme check FOLDER [--marketplace]` prints the checks an install
   runs, and with `--marketplace` those for a listing, and on a pass the
   `sha256` a catalog entry pins. A theme gets into the marketplace with a pull
   request adding its entry to `catalog.json` in
-  [yapfast/themes](https://github.com/yapfast/themes), whose README says how.
-- `yapfast theme install FOLDER [--data-dir PATH]` installs a checked local
+  [void/themes](https://github.com/voidcord/themes), whose README says how.
+- `void theme install FOLDER [--data-dir PATH]` installs a checked local
   folder into the store, as Add from URL does a repository's.
-- `yapfast theme export CUSTOM-THEME FOLDER [--author NAME] [--data-dir PATH]`
+- `void theme export CUSTOM-THEME FOLDER [--author NAME] [--data-dir PATH]`
   writes one of
   the person's own themes as a package, as the creator's Export does, only
   into a folder that's empty or not there yet.
 
 On Windows the commands print into the PowerShell or cmd window they're run
-from. Yapfast is a window program there, so the prompt may come back before
-the output; piping it (`yapfast theme check .\mytheme | Out-Host`) waits for
+from. Void is a window program there, so the prompt may come back before
+the output; piping it (`void theme check .\mytheme | Out-Host`) waits for
 it.
 
 Themes don't change the mouse cursor: the system's cursor always shows. An
@@ -316,7 +316,7 @@ fills the settings frame: a bar with the name, Undo, Start over, Cancel and
 Save; the steps; the controls scrolling beside a live preview of the window
 (above them where the frame is narrow); Export and Delete.
 Its Start, Colours, Shape, Fonts and Advanced steps derive the package through
-`yapfast_core::themes::creator`: accent, light/dark or a chosen picture,
+`void_core::themes::creator`: accent, light/dark or a chosen picture,
 picture blur and dim, message layout, corners, density, outlines, glass and
 built-in or imported body/heading fonts. Advanced lists every derived colour
 by its token name, swatch and hex. Undo restores the preceding recipe and Start
@@ -366,27 +366,27 @@ editor lists them after the other colours; while one isn't set, its field
 shows the colour it follows and moves with it, so a new chat moves the
 header and a new text the pills. `layout.json` keeps one only once it's
 set, so a theme saved before they existed, or one that never set them,
-draws as before. Exported (`yapfast theme export`), and in a theme's
+draws as before. Exported (`void theme export`), and in a theme's
 folder, they're written by those package names, over any the folder gives.
 
 `base` is the built-in theme the first copy came from (a copy of a custom
-theme takes its base). Yapfast writes every colour, but a colour that's missing,
+theme takes its base). Void writes every colour, but a colour that's missing,
 such as one added in a later version, or that isn't a colour, takes the
-base's value, and a name Yapfast doesn't know is ignored, so themes survive new
+base's value, and a name Void doesn't know is ignored, so themes survive new
 colours. Guided themes additionally keep their `creator` recipe and a relative
 `folder` containing their package assets. Ids are `custom:` and a number, and no built-in id has a colon, so
-they can't collide; on reading, Yapfast gives a fresh one to any custom theme
+they can't collide; on reading, Void gives a fresh one to any custom theme
 whose id isn't of that form or repeats another's. The editor's temporary fields
 exist only while it's open.
 
-At startup, a missing folder under Yapfast's exact managed
+At startup, a missing folder under Void's exact managed
 `themes/creator/<id>` path can be regenerated from its saved creator recipe
 when it uses only reproducible built-in assets. Arbitrary custom folder paths,
 and recipes whose imported font or picture bytes are gone, are never rewritten.
 
 | Theme | Id | Dark | Accent | From |
 | --- | --- | --- | --- | --- |
-| Yap | `yap` | yes | marigold | Yapfast's own |
+| Yap | `yap` | yes | marigold | Void's own |
 | Bonfire | `bonfire` | yes | blurple | Discord's Dark theme, the default |
 | Catppuccin Mocha | `catppuccin-mocha` | yes | mauve | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Dracula | `dracula` | yes | purple | [Dracula](https://draculatheme.com/contribute) |
@@ -395,13 +395,13 @@ and recipes whose imported font or picture bytes are gone, are never rewritten.
 | Tokyo Night | `tokyo-night` | yes | blue | [Tokyo Night](https://github.com/tokyo-night/tokyo-night-vscode-theme), Night style |
 | Catppuccin Latte | `catppuccin-latte` | no | mauve | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | Rosé Pine Dawn | `rose-pine-dawn` | no | rose | [Rosé Pine](https://rosepinetheme.com/palette/) |
-| Sakura | `sakura` | no | blossom pink | Yapfast's own |
+| Sakura | `sakura` | no | blossom pink | Void's own |
 
 The palettes of Catppuccin, Dracula, Nord, Gruvbox, Tokyo Night and Rosé Pine
 are published under the MIT licence; thanks to their authors. For Tokyo
 Night, the steps between its grounds and text (bg_highlight, fg_gutter, dark3,
-dark5) are named as folke's tokyonight.nvim names them. Yapfast takes their
-colours, not their names for UI parts, so each mapping is Yapfast's:
+dark5) are named as folke's tokyonight.nvim names them. Void takes their
+colours, not their names for UI parts, so each mapping is Void's:
 
 - The ground steps go rail, sidebar, chat from the deepest to the one text
   sits on, with raised surfaces (popovers, reactions, stage tiles) and the
@@ -441,7 +441,7 @@ custom theme made from Bonfire keeps them while its link colour is
 Bonfire's; every other theme draws those from its own colours.
 
 Discord role colours stay as servers set them, and some read faintly on a
-light theme; Yapfast doesn't adjust them yet.
+light theme; Void doesn't adjust them yet.
 
 ## Sharing themes
 
@@ -455,19 +455,19 @@ can be shared in a chat message. A line under the title says how each went,
 or why a file wasn't taken.
 
 This is the colours alone. A theme from the creator, with its pictures, fonts
-and shapes, is shared as a package instead (its Export, or `yapfast theme
+and shapes, is shared as a package instead (its Export, or `void theme
 export`). The editor owns the window's colours while it is open, so a file
 picked meanwhile (the picker can outlast opening the editor) is turned away
 with a note.
 
 A theme file is JSON, the format `layout.json` already uses for a custom
 theme, so there is nothing new to learn or parse, and people can edit one in
-any text editor. It is named after the theme, `Plum.yapfast-theme.json`; the
+any text editor. It is named after the theme, `Plum.void-theme.json`; the
 picker lists every `.json` file, so a renamed file loads as well.
 
 ```json
 {
-  "format": "yapfast-theme",
+  "format": "void-theme",
   "version": 1,
   "name": "Plum",
   "base": "yap",
@@ -477,22 +477,22 @@ picker lists every `.json` file, so a renamed file loads as well.
 ```
 
 It differs from a custom theme in `layout.json` in two ways. `format` and
-`version` come first: a file without `"format": "yapfast-theme"` is turned
+`version` come first: a file without `"format": "void-theme"` is turned
 away, so that no other JSON, `layout.json`'s own entries included, loads as
 a theme by accident, and one with a higher `version` than the app knows is
 turned away with a note to update. `version` grows only for a change an older
-Yapfast would read wrongly; a colour added later doesn't need it, as a missing
-colour takes the base's. And there is no `id`: Yapfast gives the imported
+Void would read wrongly; a colour added later doesn't need it, as a missing
+colour takes the base's. And there is no `id`: Void gives the imported
 theme the next free `custom:` id, so importing a file twice makes two themes
 and a shared file never collides with the reader's.
 
 Reading follows the same rules as `layout.json`. A colour that is missing or
-isn't a colour takes the base's value, and a name Yapfast doesn't know is
+isn't a colour takes the base's value, and a name Void doesn't know is
 ignored, so a file from a newer or older version loads; the note after the
 import counts the colours that weren't colours. A `pill` or `header` the
 file names is the theme's own part, as in `layout.json`; one it doesn't name
 follows the theme's colour. A file with no colour name
-Yapfast knows isn't a theme, and is turned away. The name loses control
+Void knows isn't a theme, and is turned away. The name loses control
 characters and stops at 48 characters; a file without one imports as
 "Imported theme". A file over 64 KiB (a theme is about 2 KiB) isn't read. A
 theme's colours are the only data in it, and nothing in a file is run or
@@ -500,7 +500,7 @@ fetched.
 
 ## Fonts
 
-Settings → Appearance has a FONT section for drawing all of Yapfast in the
+Settings → Appearance has a FONT section for drawing all of Void in the
 person's own font. Choose font files opens the system's file dialog, which
 takes several files at once; the list shows each file by name with the faces
 it gave ("Regular, Bold Italic") and a Remove button. Choosing again adds to
@@ -529,7 +529,7 @@ that isn't a font, or gives no face, is refused with a short reason and isn't
 kept. TTF, OTF and TTC files are memory-mapped by fontdb, not read, so loading
 costs no heap and the operating system pages in the glyphs that draw. A WOFF
 file's tables are compressed, so it is unwrapped into a TrueType or OpenType
-font in memory (`crates/yapfast-iced-kit/src/woff.rs`) and the compressed file
+font in memory (`crates/void-iced-kit/src/woff.rs`) and the compressed file
 is released; that is the only copy a font makes. At most 64 files load.
 
 `layout.json` keeps the files in `ui_font_files`, as absolute paths in the
@@ -544,7 +544,7 @@ puts the new set in, then moves the font system's version so iced shapes all
 its text again (`fonts::shape_again`); the timeline's rows are measured again,
 as when the message text size changes. The text engine's cached fonts of the
 faces taken out are let go then too (`forget_removed_fonts`, patch 4 in
-`vendor/cosmic-text/README.yapfast.md`), with the files' mappings and an
+`vendor/cosmic-text/README.void.md`), with the files' mappings and an
 unwrapped WOFF's memory.
 
 Known limitation: the text keeps the sizes the window's design gives it, so a

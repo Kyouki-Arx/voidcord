@@ -1,5 +1,5 @@
 {
-  description = "Yapfast native desktop development environment";
+  description = "Void native desktop development environment";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
 
@@ -54,10 +54,10 @@
           # mold through the Nix ld wrapper, which puts the directories of the
           # libraries it links (GLib, PulseAudio, libstdc++) in the binary's
           # runpath, so a build also runs outside this shell.
-          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = pkgs.writeShellScript "yapfast-linker" ''
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = pkgs.writeShellScript "void-linker" ''
             exec ${pkgs.llvmPackages_21.clang}/bin/clang --ld-path=${pkgs.mold-wrapped}/bin/ld.mold "$@"
           '';
-          # The libraries Yapfast opens at run time, such as the Vulkan loader,
+          # The libraries Void opens at run time, such as the Vulkan loader,
           # which no runpath names.
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (runtimeLibraries ++ [ pkgs.stdenv.cc.cc.lib ]);
           CC = "clang";
@@ -69,7 +69,7 @@
           shellHook = ''
             export LD_LIBRARY_PATH="/run/opengl-driver/lib:$LD_LIBRARY_PATH"
             # Only people see the greeting; commands run through the shell don't.
-            [ -t 1 ] && echo "Yapfast dev shell. Run scripts/check --fast or cargo run --profile fast."
+            [ -t 1 ] && echo "Void dev shell. Run scripts/check --fast or cargo run --profile fast."
           '';
         };
         windows = pkgs.mkShell {

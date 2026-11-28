@@ -1,14 +1,31 @@
 #!/usr/bin/env bash
-# Draws packaging/windows/yapfast.ico from packaging/icon.svg, at each size
+# Draws packaging/windows/void.ico from packaging/icon.svg, at each size
 # Windows asks for, from 16 px in the title bar to 256 px in Explorer.
+# Each entry is PNG-compressed (what src/notify.rs reads the 256 px one back
+# for the notification icon), not BMP-in-ICO.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-sizes=(16 20 24 32 40 48 64 256)
-pictures=()
-for size in "${sizes[@]}"; do
+for size in 16 20 24 32 40 48 64 256; do
     magick -background none -density 1200 packaging/icon.svg -resize "${size}x${size}" "PNG32:$work/$size.png"
-    pictures+=("$work/$size.png")
 done
-magick "${pictures[@]}" packaging/windows/yapfast.ico
+python3 - "$work" <<'PY'
+import pathlib
+import struct
+import sys
+
+work = pathlib.Path(sys.argv[1])
+payloads = [(size, (work / f"{size}.png").read_bytes()) for size in (16, 20, 24, 32, 40, 48, 64, 256)]
+
+header = struct.pack("<HHH", 0, 1, len(payloads))
+entries = b""
+offset = len(header) + 16 * len(payloads)
+for size, payload in payloads:
+    entries += struct.pack("<BBBBHHII", size if size < 256 else 0, size if size < 256 else 0, 0, 0, 1, 32, len(payload), offset)
+    offset += len(payload)
+blob = header + entries + b"".join(payload for _, payload in payloads)
+path = pathlib.Path("packaging/windows/void.ico")
+path.write_bytes(blob)
+print(f"wrote {path}: {len(payloads)} entries, {path.stat().st_size} bytes")
+PY

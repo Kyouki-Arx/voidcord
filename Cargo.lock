@@ -10791,7 +10791,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
 
 [[package]]
-name = "yapfast"
+name = "void"
 version = "0.4.1"
 dependencies = [
  "anyhow",
@@ -10817,13 +10817,13 @@ dependencies = [
  "winit",
  "wl-clipboard-rs",
  "x11rb",
- "yapfast-core",
- "yapfast-iced",
+ "void-core",
+ "void-iced",
  "zbus",
 ]
 
 [[package]]
-name = "yapfast-core"
+name = "void-core"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -10879,11 +10879,11 @@ dependencies = [
  "windows 0.62.2",
  "windows-core 0.62.2",
  "x264-src",
- "yapfast-discord",
+ "void-discord",
 ]
 
 [[package]]
-name = "yapfast-discord"
+name = "void-discord"
 version = "0.1.0"
 dependencies = [
  "aes-gcm",
@@ -10921,7 +10921,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "yapfast-iced"
+name = "void-iced"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -10947,12 +10947,12 @@ dependencies = [
  "webbrowser",
  "winit",
  "xkeysym",
- "yapfast-core",
- "yapfast-iced-kit",
+ "void-core",
+ "void-iced-kit",
 ]
 
 [[package]]
-name = "yapfast-iced-kit"
+name = "void-iced-kit"
 version = "0.1.0"
 dependencies = [
  "flate2",
@@ -10971,7 +10971,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "yapfast-test-hosts"
+name = "void-test-hosts"
 version = "0.1.0"
 dependencies = [
  "libc",
